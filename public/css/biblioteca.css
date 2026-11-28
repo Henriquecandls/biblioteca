@@ -1,0 +1,304 @@
+/* Configuração geral */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #26372f;
+    background: #f5f7f6;
+    line-height: 1.6;
+}
+
+a {
+    color: #287052;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Cabeçalho */
+header {
+    background: #355b4c;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 25px;
+}
+
+header a {
+    color: white;
+}
+
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+}
+
+header form {
+    margin: 0;
+}
+
+/* Conteúdo */
+#content {
+    width: min(1100px, 92%);
+    margin: 30px auto;
+    min-height: 65vh;
+}
+
+h1, h2, h3 {
+    line-height: 1.3;
+}
+
+section {
+    margin-bottom: 25px;
+}
+
+/* Cartões */
+.grelha {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.cartao,
+.destaque {
+    background: white;
+    border: 1px solid #dce4df;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+.destaque {
+    border: 2px solid #355b4c;
+}
+
+.imagem-destaque {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    max-height: 300px;
+    object-fit: contain;
+    margin: 12px 0;
+}
+
+.imagem-livro {
+    display: block;
+    width: 100%;
+    max-width: 180px;
+    max-height: 250px;
+    object-fit: contain;
+    margin: 12px 0;
+}
+
+.imagem-detalhe {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+}
+
+.imagem-preview {
+    display: block;
+    max-width: 200px;
+    width: 100%;
+}
+
+/* Botões e formulários */
+button,
+.botao {
+    display: inline-block;
+    background: #355b4c;
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover,
+.botao:hover {
+    background: #263f35;
+    text-decoration: none;
+}
+
+.eliminar {
+    background: #a83232;
+}
+
+.eliminar:hover {
+    background: #812525;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+textarea,
+select {
+    width: 100%;
+    max-width: 500px;
+    padding: 11px;
+    margin: 6px 0 14px;
+    border: 1px solid #bdc9c1;
+    border-radius: 6px;
+    font: inherit;
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+form {
+    margin-bottom: 15px;
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.acoes form {
+    margin: 0;
+}
+
+.acoes-livro {
+    margin-top: 20px;
+}
+
+/* Mensagens */
+.mensagem {
+    padding: 12px;
+    border-radius: 7px;
+}
+
+.sucesso {
+    color: #205c37;
+    background: #e1f3e7;
+}
+
+.erro {
+    color: #8b2525;
+    background: #fbe5e5;
+}
+
+/* Paginação */
+.paginacao {
+    margin: 25px 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.paginacao nav {
+    width: 100%;
+}
+
+.paginacao nav div {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.paginacao a,
+.paginacao span {
+    display: inline-block;
+    padding: 8px 12px;
+    border: 1px solid #dce4df;
+    border-radius: 6px;
+    background: white;
+}
+
+/* Rodapé */
+footer {
+    background: #263f35;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 40px;
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    header nav {
+        width: 100%;
+        gap: 12px;
+    }
+
+    #content {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .grelha {
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    }
+}
+
+/* Telemóveis */
+@media (max-width: 480px) {
+    header {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    header nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    #content {
+        width: 92%;
+        margin: 18px auto;
+    }
+
+    .grelha {
+        grid-template-columns: 1fr;
+    }
+
+    .cartao,
+    .destaque {
+        padding: 14px;
+    }
+
+    button,
+    .botao {
+        max-width: 100%;
+    }
+
+    .acoes {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

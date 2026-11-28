@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" role="img" aria-labelledby="title description">
+  <title id="title">Capa de livro indisponível</title>
+  <desc id="description">Imagem de uma capa de livro com a indicação de que a capa não está disponível.</desc>
+  <rect width="360" height="480" fill="#eef3f0"/>
+  <rect x="55" y="42" width="250" height="396" rx="14" fill="#ffffff" stroke="#cbd8d0" stroke-width="4"/>
+  <path d="M78 42h24v396H78a23 23 0 0 1-23-23V65a23 23 0 0 1 23-23Z" fill="#355b4c"/>
+  <path d="M132 158h96M132 181h72" fill="none" stroke="#b5c7bc" stroke-linecap="round" stroke-width="8"/>
+  <path d="M132 244c24-14 48-14 72 0v74c-24-14-48-14-72 0Zm72 0c24-14 48-14 72 0v74c-24-14-48-14-72 0Z" fill="#e1ebe5" stroke="#527b67" stroke-linejoin="round" stroke-width="7"/>
+  <text x="192" y="365" fill="#355b4c" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Capa indisponível</text>
+</svg>
