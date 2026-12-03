@@ -8,9 +8,10 @@ use Illuminate\Http\Request;
 
 class CategoriaController extends Controller
 {
-    // Listar todas as categorias e escolher um livro para destaque
+    // Lista as categorias com o número de livros associados e escolhe um destaque.
     public function index()
     {
+        // O método withCount adiciona à consulta o total de livros de cada categoria.
         $categorias = Categoria::withCount('livros')
             ->orderBy('Nome', 'asc')
             ->paginate(6);
@@ -23,13 +24,13 @@ class CategoriaController extends Controller
         ]);
     }
 
-    // Mostrar formulário de criação
+    // Apresenta o formulário de criação de uma categoria.
     public function create()
     {
         return view('categorias.create');
     }
 
-    // Guardar nova categoria
+    // Valida os dados enviados e cria uma categoria.
     public function store(Request $request)
     {
         $dados = $request->validate(
@@ -51,9 +52,10 @@ class CategoriaController extends Controller
             ->with('success', 'Categoria criada com sucesso!');
     }
 
-    // Mostrar detalhes de uma categoria
+    // Usa o enlace automático do modelo para obter a categoria indicada na rota.
     public function show(Categoria $categoria)
     {
+        // Obtém apenas os livros associados a esta categoria.
         $livros = Livro::where('categoria_id', $categoria->id)->get();
 
         $destaque = Livro::inRandomOrder()->first();
@@ -65,7 +67,7 @@ class CategoriaController extends Controller
         ]);
     }
 
-    // Mostrar formulário de edição
+    // Apresenta o formulário de edição da categoria selecionada.
     public function edit(Categoria $categoria)
     {
         return view('categorias.edit', [
@@ -73,7 +75,7 @@ class CategoriaController extends Controller
         ]);
     }
 
-    // Atualizar categoria
+    // Valida os dados enviados e atualiza o modelo fornecido pela rota.
     public function update(Request $request, Categoria $categoria)
     {
         $dados = $request->validate(
@@ -94,7 +96,7 @@ class CategoriaController extends Controller
             ->with('success', 'Categoria atualizada com sucesso!');
     }
 
-    // Eliminar categoria
+    // Só elimina a categoria quando esta não tiver livros associados.
     public function destroy(Categoria $categoria)
     {
         $temLivros = $categoria->livros()->exists();

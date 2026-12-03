@@ -17,6 +17,7 @@ class ContactoController extends Controller
 
     public function enviar(Request $request): RedirectResponse
     {
+        // Valida os dados recebidos e devolve mensagens de erro personalizadas.
         $dados = $request->validate(
             [
                 'nome' => 'required|string|min:3|max:100',
@@ -40,6 +41,8 @@ class ContactoController extends Controller
             ]
         );
 
+        // Compõe o email em texto simples e usa uma função de retorno
+        // para configurar o destinatário, o assunto e o endereço de resposta.
         Mail::raw(
             "Nova mensagem recebida através da Biblioteca\n\n".
             "Nome: ".$dados['nome']."\n".
@@ -53,6 +56,8 @@ class ContactoController extends Controller
             }
         );
 
+        // Redireciona de volta ao formulário e guarda uma mensagem temporária
+        // na sessão para ser apresentada ao utilizador.
         return redirect()->route('contacto')
             ->with('success', 'A tua mensagem foi enviada com sucesso!');
     }

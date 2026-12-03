@@ -12,6 +12,7 @@ class Livro extends Model
 
     public $timestamps = false;
 
+    // Define a relação: cada livro pertence a uma categoria.
     public function categoria(): BelongsTo
     {
         return $this->belongsTo(Categoria::class, 'categoria_id', 'id');

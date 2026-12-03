@@ -8,7 +8,7 @@ use Illuminate\View\View;
 class GuestLayout extends Component
 {
     /**
-     * Get the view / contents that represents the component.
+     * Devolve a vista Blade usada pelo componente de layout para visitantes.
      */
     public function render(): View
     {

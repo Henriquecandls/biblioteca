@@ -7,16 +7,16 @@ use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\ContactoController;
 use Illuminate\Support\Facades\Route;
 
-// Página inicial
+// Página inicial pública.
 Route::get('/', [HomeController::class, 'index'])
     ->name('home');
 
-// Painel de controlo
+// Painel exigindo utilizador autenticado e email confirmado.
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-// Rotas para utilizadores autenticados
+// Agrupa as rotas que exigem uma sessão iniciada.
 Route::middleware('auth')->group(function () {
 
     Route::get('/profile', [ProfileController::class, 'edit'])

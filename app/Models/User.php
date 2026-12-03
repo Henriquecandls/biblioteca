@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+// Esta interface pode ser ativada para exigir a confirmação do endereço de email.
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -18,7 +19,7 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     /**
-     * Get the attributes that should be cast.
+     * Define os tipos automáticos das propriedades do utilizador.
      *
      * @return array<string, string>
      */

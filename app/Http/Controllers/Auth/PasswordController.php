@@ -11,7 +11,7 @@ use Illuminate\Validation\Rules\Password;
 class PasswordController extends Controller
 {
     /**
-     * Update the user's password.
+     * Valida a palavra-passe atual e substitui-a por uma nova protegida por hash.
      */
     public function update(Request $request): RedirectResponse
     {

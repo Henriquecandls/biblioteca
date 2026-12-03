@@ -12,7 +12,7 @@ use Illuminate\View\View;
 class ConfirmablePasswordController extends Controller
 {
     /**
-     * Show the confirm password view.
+     * Apresenta a página para confirmar a palavra-passe.
      */
     public function show(): View
     {
@@ -20,7 +20,7 @@ class ConfirmablePasswordController extends Controller
     }
 
     /**
-     * Confirm the user's password.
+     * Confirma a palavra-passe e guarda a hora da última confirmação na sessão.
      */
     public function store(Request $request): RedirectResponse
     {

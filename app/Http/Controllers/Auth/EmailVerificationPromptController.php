@@ -10,7 +10,7 @@ use Illuminate\View\View;
 class EmailVerificationPromptController extends Controller
 {
     /**
-     * Display the email verification prompt.
+     * Apresenta o aviso de confirmação ou redireciona utilizadores já confirmados.
      */
     public function __invoke(Request $request): RedirectResponse|View
     {

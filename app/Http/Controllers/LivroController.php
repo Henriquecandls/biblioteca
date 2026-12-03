@@ -8,16 +8,20 @@ use Illuminate\Http\Request;
 
 class LivroController extends Controller
 {
-    // Listar livros
+    // Lista os livros, aplica pesquisa e ordenação e apresenta uma página de resultados.
     public function index(Request $request)
-{
-    $pesquisa = trim((string) $request->query('pesquisa', ''));
+    {
+        // Normaliza o texto pesquisado e garante uma direção de ordenação válida. remove espaços em branco quebras de linha etc
+        $pesquisa = trim((string) $request->query('pesquisa', ''));
 
     $ordem = $request->query('ordem') === 'desc' ? 'desc' : 'asc';
 
-    $destaque = Livro::inRandomOrder()->first();
+        // Seleciona um livro aleatório para ser apresentado em destaque.
+        $destaque = Livro::inRandomOrder()->first();
 
-    $livros = Livro::query()
+        // Constrói a consulta dinamicamente, filtra apenas quando existe pesquisa
+        // e mantém os parâmetros da pesquisa ao mudar de página.
+        $livros = Livro::query()
         ->when($pesquisa !== '', function ($query) use ($pesquisa) {
             $query->where('Titulo', 'like', '%'.$pesquisa.'%');
         })
@@ -25,15 +29,15 @@ class LivroController extends Controller
         ->paginate(6)
         ->appends($request->query());
 
-    return view('livros.index', [
+        return view('livros.index', [
         'livros' => $livros,
         'pesquisa' => $pesquisa,
         'ordem' => $ordem,
         'destaque' => $destaque,
-    ]);
-}
+        ]);
+    }
 
-    // Mostrar formulário de criação
+    // Apresenta o formulário de criação com todas as categorias disponíveis.
     public function create()
     {
         $categorias = Categoria::all();
@@ -43,7 +47,7 @@ class LivroController extends Controller
         ]);
     }
 
-    // Guardar novo livro
+    // Valida os dados enviados e cria um novo livro na base de dados.
     public function store(Request $request)
     {
         $dados = $request->validate(
@@ -70,6 +74,7 @@ class LivroController extends Controller
             ]
         );
 
+        // Copia os dados validados para o modelo antes de o guardar.
         $livro = new Livro();
 
         $livro->Titulo = $dados['Titulo'];
@@ -84,14 +89,14 @@ class LivroController extends Controller
             ->with('success', 'Livro criado com sucesso!');
     }
 
-    // Mostrar detalhes de um livro
+    // Apresenta um livro, a sua categoria e outro livro em destaque.
    public function show($id)
 {
     $livro = Livro::findOrFail($id);
 
     $categoria = $livro->categoria;
 
-    // Escolher outro livro aleatório, diferente do atual
+    // Exclui o livro atual para não o apresentar novamente em destaque.
     $destaque = Livro::where('id', '!=', $livro->id)
         ->inRandomOrder()
         ->first();
@@ -103,7 +108,7 @@ class LivroController extends Controller
     ]);
 }
 
-    // Mostrar formulário de edição
+    // Apresenta o formulário de edição com o livro e as categorias.
     public function edit($id)
     {
         $livro = Livro::findOrFail($id);
@@ -116,7 +121,7 @@ class LivroController extends Controller
         ]);
     }
 
-    // Atualizar livro
+    // Valida os novos dados e atualiza o livro existente.
     public function update(Request $request, $id)
     {
         $dados = $request->validate(
@@ -146,6 +151,7 @@ class LivroController extends Controller
             ]
         );
 
+        // Procura o livro ou termina com uma resposta 404 caso não exista.
         $livro = Livro::findOrFail($id);
 
         $livro->Titulo = $dados['Titulo'];
@@ -160,7 +166,7 @@ class LivroController extends Controller
             ->with('success', 'Livro atualizado com sucesso!');
     }
 
-    // Eliminar livro
+    // Procura o livro e elimina-o permanentemente.
     public function destroy($id)
     {
         $livro = Livro::findOrFail($id);

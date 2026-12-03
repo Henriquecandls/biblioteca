@@ -10,6 +10,7 @@ class Categoria extends Model
 {
     use HasFactory;
 
+    // Define a relação: uma categoria pode conter vários livros.
     public function livros(): HasMany
     {
         return $this->hasMany(Livro::class, 'categoria_id', 'id');

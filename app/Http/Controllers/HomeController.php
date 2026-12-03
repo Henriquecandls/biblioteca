@@ -11,7 +11,7 @@ class HomeController extends Controller
         // Escolher um livro aleatório
         $destaque = Livro::inRandomOrder()->first();
 
-        // Obter os últimos 6 livros adicionados
+        // Obtém os últimos seis livros adicionados por ordem decrescente de identificação.
         $livros = Livro::orderBy('id', 'desc')->take(6)->get();
 
         return view('welcome', [
