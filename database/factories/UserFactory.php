@@ -8,19 +8,24 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 /**
+ * Factory que define os dados usados para criar utilizadores.
+ *
  * @extends Factory<User>
  */
 class UserFactory extends Factory
 {
     /**
-     * The current password being used by the factory.
+     * Hash da palavra-passe reutilizado pelos utilizadores criados nesta execução.
      */
     protected static ?string $password;
 
     /**
-     * Define the model's default state.
+     * Define os atributos por omissão de um utilizador.
      *
-     * @return array<string, mixed>
+     * Devolve os dados que a factory usa para criar o modelo; este método, por si
+     * só, não guarda o utilizador na base de dados.
+     *
+     * @return array<string, mixed> Atributos do utilizador a criar.
      */
     public function definition(): array
     {
@@ -28,13 +33,17 @@ class UserFactory extends Factory
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
+            // Calcula o hash uma vez e reutiliza-o nas restantes instâncias.
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
         ];
     }
 
     /**
-     * Indicate that the model's email address should be unverified.
+     * Devolve uma factory configurada para criar um utilizador sem email verificado.
+     *
+     * O retorno continua a ser uma factory, permitindo encadear chamadas como
+     * `User::factory()->unverified()->create()`.
      */
     public function unverified(): static
     {
