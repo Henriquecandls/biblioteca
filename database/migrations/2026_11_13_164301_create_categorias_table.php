@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Cria a tabela que organiza os livros por categoria.
      */
   public function up(): void
 {
@@ -19,7 +19,7 @@ return new class extends Migration
 }
 
     /**
-     * Reverse the migrations.
+     * Remove a tabela de categorias ao reverter esta migração.
      */
     public function down(): void
     {

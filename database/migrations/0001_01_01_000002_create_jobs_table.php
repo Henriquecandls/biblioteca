@@ -7,10 +7,11 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Cria as tabelas para filas de tarefas, lotes e tarefas que falharam.
      */
     public function up(): void
     {
+        // Guarda tarefas pendentes e os dados necessários para controlar as tentativas e a execução.
         Schema::create('jobs', function (Blueprint $table) {
             $table->id();
             $table->string('queue')->index();
@@ -21,6 +22,7 @@ return new class extends Migration
             $table->unsignedInteger('created_at');
         });
 
+        // Regista o progresso de grupos de tarefas executados em lote.
         Schema::create('job_batches', function (Blueprint $table) {
             $table->string('id')->primary();
             $table->string('name');
@@ -34,6 +36,7 @@ return new class extends Migration
             $table->integer('finished_at')->nullable();
         });
 
+        // Guarda os detalhes e a exceção das tarefas que não foram concluídas.
         Schema::create('failed_jobs', function (Blueprint $table) {
             $table->id();
             $table->string('uuid')->unique();
@@ -48,7 +51,7 @@ return new class extends Migration
     }
 
     /**
-     * Reverse the migrations.
+     * Remove as tabelas de filas, lotes e tarefas falhadas.
      */
     public function down(): void
     {

@@ -7,10 +7,11 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Cria as tabelas necessárias para contas, recuperação de palavra-passe e sessões.
      */
     public function up(): void
     {
+        // Guarda os dados de conta, incluindo o estado de verificação do email e as permissões.
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
@@ -22,12 +23,14 @@ return new class extends Migration
             $table->timestamps();
         });
 
+        // Guarda os tokens temporários enviados para redefinir palavras-passe.
         Schema::create('password_reset_tokens', function (Blueprint $table) {
             $table->string('email')->primary();
             $table->string('token');
             $table->timestamp('created_at')->nullable();
         });
 
+        // Guarda os dados das sessões, permitindo associá-las opcionalmente a um utilizador.
         Schema::create('sessions', function (Blueprint $table) {
             $table->string('id')->primary();
             $table->foreignId('user_id')->nullable()->index();
@@ -39,7 +42,7 @@ return new class extends Migration
     }
 
     /**
-     * Reverse the migrations.
+     * Remove as tabelas de contas, recuperação de palavra-passe e sessões.
      */
     public function down(): void
     {

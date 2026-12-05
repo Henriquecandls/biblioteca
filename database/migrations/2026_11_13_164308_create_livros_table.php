@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Cria a tabela que guarda os livros e as respetivas categorias.
      */
 
 public function up(): void
@@ -20,12 +20,13 @@ public function up(): void
         $table->string('img');
         $table->unsignedBigInteger('categoria_id');
 
+        // Liga cada livro à categoria correspondente.
         $table->foreign('categoria_id')->references('id')->on('categorias');
     });
 }
 
     /**
-     * Reverse the migrations.
+     * Remove a tabela de livros ao reverter esta migração.
      */
     public function down(): void
     {
