@@ -27,6 +27,7 @@ return new class extends Migration
             $table->string('id')->primary();
             $table->string('name');
             $table->integer('total_jobs');
+            // Número de tarefas que ainda não terminaram.
             $table->integer('pending_jobs');
             $table->integer('failed_jobs');
             $table->longText('failed_job_ids');
@@ -38,10 +39,13 @@ return new class extends Migration
 
         // Guarda os detalhes e a exceção das tarefas que não foram concluídas.
         Schema::create('failed_jobs', function (Blueprint $table) {
+            // Identificador interno do registo de falha.
             $table->id();
+            // Identificador único da tarefa, para evitar registar a mesma falha duas vezes.
             $table->string('uuid')->unique();
             $table->string('connection');
             $table->string('queue');
+            // Conteúdo serializado da tarefa, necessário para a poder consultar ou repetir.
             $table->longText('payload');
             $table->longText('exception');
             $table->timestamp('failed_at')->useCurrent();
